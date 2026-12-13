@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b32">
+  <title>Bihar JanConnect | Citizen Helpdesk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Bihar JanConnect home"><span class="brand-mark">जन</span><span><strong>Bihar JanConnect</strong><small>Citizen Helpdesk · Prototype</small></span></a>
+    <nav><a href="#how">How it works</a><a href="#track">Track request</a><a href="#about">About</a></nav>
+    <span class="language">हिन्दी <i>/</i> English</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A simpler way to be heard</p>
+        <h1>Your concern.<br><em>The right department.</em><br>A clearer next step.</h1>
+        <p class="hero-text">Describe a civic or public-service issue in your own words. JanConnect helps organise it, identify a likely department and prepare a clear complaint draft.</p>
+        <a class="button button-light" href="#submit">Raise a request <span>↓</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="pulse"></div><p class="card-kicker">JANCONNECT ASSISTANT</p>
+        <h2>Not sure where to start?</h2>
+        <p>Tell us what happened. You don't need to know the department or write in formal language.</p>
+        <div class="sample-chat"><span>YOU</span><p>“हमारे गांव में कई दिनों से पानी नहीं आ रहा है।”</p></div>
+        <div class="sample-answer"><span>JANCONNECT</span><p>Possible category: Drinking water<br>Suggested office: Local water supply authority</p></div>
+        <small class="muted">Illustrative example · Not an official referral</small>
+      </div>
+    </section>
+
+    <section class="trust-strip"><span>01 / Explain simply</span><span>02 / Get organised</span><span>03 / Know your next step</span></section>
+
+    <section class="work-area" id="submit">
+      <div class="section-intro">
+        <p class="eyebrow">LET'S GET STARTED</p>
+        <h2>What problem are you facing?</h2>
+        <p>Share only the details needed to understand the issue. Avoid Aadhaar numbers, bank details or other sensitive information.</p>
+      </div>
+      <form id="grievance-form" class="form-card">
+        <label for="language-select">Preferred language</label>
+        <select id="language-select"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+
+        <label for="district">District <span class="optional">Optional</span></label>
+        <select id="district"><option value="">Select a district</option><option>Patna</option><option>Gaya</option><option>Muzaffarpur</option><option>Darbhanga</option><option>Bhagalpur</option><option>Purnia</option><option>Other / Not listed</option></select>
+
+        <label for="category">What is the issue about?</label>
+        <select id="category" required>
+          <option value="">Choose the closest category</option>
+          <option value="Water supply">Water supply</option><option value="Roads and streetlights">Roads and streetlights</option><option value="Electricity">Electricity</option><option value="Education">Education</option><option value="Health services">Health services</option><option value="Pension and social welfare">Pension and social welfare</option><option value="Ration and PDS">Ration and PDS</option><option value="Other public service">Other public service</option>
+        </select>
+
+        <label for="description">Describe what happened</label>
+        <textarea id="description" rows="5" minlength="15" maxlength="1500" required placeholder="Example: The hand pump in our ward has not been working for a week. Residents are finding it difficult to get drinking water."></textarea>
+        <div class="char-count"><span id="char-count">0</span>/1500</div>
+
+        <label for="contact">Contact detail <span class="optional">Optional · prototype only</span></label>
+        <input id="contact" type="text" maxlength="80" placeholder="Email or phone (do not enter sensitive information)">
+
+        <button class="button button-dark" type="submit">Organise my complaint <span>→</span></button>
+        <p class="form-note">This demo does not submit a complaint to any government office or store your information.</p>
+      </form>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite">
+      <div class="result-heading"><div><p class="eyebrow">YOUR DRAFT IS READY</p><h2>Here's a clearer way to present it.</h2></div><span class="status">DEMO OUTPUT</span></div>
+      <div class="result-grid">
+        <article class="result-card"><span class="result-label">SUGGESTED CATEGORY</span><h3 id="result-category"></h3><span class="result-label">POSSIBLE DEPARTMENT</span><h3 id="result-department"></h3><p class="disclaimer">This is a rule-based suggestion, not an official department assignment. Please verify the correct authority locally.</p></article>
+        <article class="result-card draft-card"><span class="result-label">COMPLAINT DRAFT</span><p id="result-draft"></p><button id="copy-draft" class="button button-outline" type="button">Copy draft</button></article>
+      </div>
+    </section>
+
+    <section class="track-section" id="track"><div><p class="eyebrow">A FUTURE FEATURE</p><h2>Track a request, with clarity.</h2><p>In a later version, a verified integration could let citizens view acknowledgement and status updates from an authorised grievance system.</p></div><div class="track-placeholder"><span>REQUEST STATUS</span><strong>Coming in a future version</strong><small>No real tracking number or government connection is active.</small></div></section>
+
+    <section class="how-section" id="how"><p class="eyebrow">DESIGNED AROUND THE CITIZEN</p><h2>Less confusion. More clarity.</h2><div class="steps"><article><b>01</b><h3>Speak naturally</h3><p>Use everyday Hindi or English to explain the issue.</p></article><article><b>02</b><h3>Get organised</h3><p>See a suggested category and a clearer complaint draft.</p></article><article><b>03</b><h3>Take the next step</h3><p>Use the draft with the appropriate official channel after verifying it.</p></article></div></section>
+  </main>
+
+  <footer id="about"><strong>Bihar JanConnect</strong><p>An independent learning prototype. Not affiliated with or endorsed by the Government of Bihar or any government department.</p><span>Built to explore accessible, citizen-first public services.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
